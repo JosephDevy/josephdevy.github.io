@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison Nour · Démo site vitrine</title>
+<meta name="description" content="Démo de site vitrine trilingue (arabe, français, anglais) pour un magasin : catalogue, recherche, carte et WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f2a26;--mut:#5d6b66;--bg:#faf6ef;--card:#fff;--line:#e7dfd2;--brand:#1f5c4a;--brand2:#c2703d;--wa:#1f9d55}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+[dir=rtl] body,[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-family:"Noto Kufi Arabic",Inter,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:#faf6efee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;height:64px}
+.logo{font:700 22px Fraunces,serif;color:var(--brand);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-size:16px}
+nav.links{display:flex;gap:18px;margin-inline-start:auto}
+nav.links a{text-decoration:none;color:var(--mut);font-weight:500}
+nav.links a:hover{color:var(--brand)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.lang button{border:0;background:none;padding:6px 11px;font:600 13px Inter,sans-serif;cursor:pointer;color:var(--mut)}
+.lang button.on{background:var(--brand);color:#fff}
+.hero{padding:56px 0 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,56px);color:var(--brand)}
+.hero p{font-size:18px;color:var(--mut);max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:15px}
+.btn.p{background:var(--brand);color:#fff}
+.btn.w{background:var(--wa);color:#fff}
+.btn.o{background:#fff;border:1px solid var(--line)}
+.heroart{aspect-ratio:1/1;border-radius:24px;background:linear-gradient(145deg,#1f5c4a,#2f7a63);position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:22px}
+.heroart div{background:#ffffff1f;border-radius:16px;display:grid;place-items:center;font-size:44px}
+.facts{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+.facts b{display:block;font:700 26px Fraunces,serif;color:var(--brand2)}
+.facts span{color:var(--mut);font-size:14px}
+section{padding:48px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.sh h2{font-size:34px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{padding:11px 14px;border:1px solid var(--line);border-radius:10px;min-width:240px;font:inherit;background:#fff}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.cats button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:500 14px inherit;cursor:pointer;color:var(--ink)}
+.cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #1f2a2614}
+.img{aspect-ratio:4/3;display:grid;place-items:center;font-size:54px}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font:600 15px Inter,sans-serif}
+[dir=rtl] .body h3{font-family:"Noto Kufi Arabic",sans-serif}
+.cat{font-size:12px;color:var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+.price{font-weight:700;color:var(--brand)}
+.ask{border:0;background:#e8f5ee;color:var(--wa);font-weight:600;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:13px;text-decoration:none}
+.badge{font-size:11px;font-weight:600;background:#fdebdc;color:#9a4e1f;border-radius:6px;padding:2px 6px;align-self:flex-start}
+.count{color:var(--mut);font-size:14px}
+.empty{padding:40px;text-align:center;color:var(--mut);display:none}
+.about{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.about div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.about b{display:block;font-size:28px;margin-bottom:6px}
+.visit{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;align-items:stretch}
+.info{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.info dt{font-size:13px;color:var(--mut)}
+.info dd{margin:2px 0 0;font-weight:600}
+.map{border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:340px;background:#e9e4da}
+.map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
+.fab{position:fixed;inset-inline-end:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 20px #1f9d5566}
+.fab svg{width:30px;height:30px;fill:#fff}
+.demo{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:6px 10px}
+@media(max-width:820px){.hero,.visit{grid-template-columns:1fr}.heroart{max-width:360px}.about{grid-template-columns:1fr}nav.links{display:none}.lang{margin-inline-start:auto}.search{min-width:0;width:100%}.tools{width:100%}}
+</style>
+</head>
+<body>
+<div class="demo" data-t="demo"></div>
+<header><div class="wrap bar">
+  <a class="logo" href="#"><span>ن</span><b data-t="brand"></b></a>
+  <nav class="links"><a href="#produits" data-t="nProducts"></a><a href="#apropos" data-t="nAbout"></a><a href="#visite" data-t="nVisit"></a></nav>
+  <div class="lang" role="group" aria-label="Langue"><button data-l="ar">ع</button><button data-l="fr">FR</button><button data-l="en">EN</button></div>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1 data-t="heroT"></h1>
+    <p data-t="heroP"></p>
+    <div class="cta"><a class="btn p" href="#produits" data-t="seeProducts"></a><a class="btn w" id="waHero" target="_blank" rel="noopener" data-t="writeUs"></a><a class="btn o" href="#visite" data-t="findUs"></a></div>
+    <div class="facts"><div><b id="nb"></b><span data-t="fProducts"></span></div><div><b>6</b><span data-t="fCats"></span></div><div><b>7j/7</b><span data-t="fOpen"></span></div></div>
+  </div>
+  <div class="heroart" aria-hidden="true"><div>🍳</div><div>🫖</div><div>🧺</div><div>🕯️</div><div>🪴</div><div>🧴</div><div>🛋️</div><div>🧹</div><div>🍽️</div></div>
+</div>
+
+<section id="produits"><div class="wrap">
+  <div class="sh"><h2 data-t="nProducts"></h2><div class="tools"><input class="search" id="q" type="search"><span class="count" id="count"></span></div></div>
+  <div class="cats" id="cats"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" data-t="none"></div>
+</div></section>
+
+<section id="apropos"><div class="wrap">
+  <div class="sh"><h2 data-t="nAbout"></h2></div>
+  <div class="about">
+    <div><b>🏬</b><h3 data-t="a1t"></h3><p data-t="a1p"></p></div>
+    <div><b>💬</b><h3 data-t="a2t"></h3><p data-t="a2p"></p></div>
+    <div><b>🚚</b><h3 data-t="a3t"></h3><p data-t="a3p"></p></div>
+  </div>
+</div></section>
+
+<section id="visite"><div class="wrap">
+  <div class="sh"><h2 data-t="nVisit"></h2></div>
+  <div class="visit">
+    <dl class="info">
+      <div><dt data-t="addrL"></dt><dd data-t="addr"></dd></div>
+      <div><dt data-t="hoursL"></dt><dd data-t="hours"></dd></div>
+      <div><dt data-t="phoneL"></dt><dd dir="ltr">+212 6 00 00 00 00</dd></div>
+      <div class="cta" style="margin:0"><a class="btn w" id="waVisit" target="_blank" rel="noopener" data-t="writeUs"></a><a class="btn o" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=34.0209&mlon=-6.8416#map=16/34.0209/-6.8416" data-t="route"></a></div>
+    </dl>
+    <div class="map"><iframe title="Carte" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-6.8516%2C34.0149%2C-6.8316%2C34.0269&layer=mapnik&marker=34.0209%2C-6.8416"></iframe></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap" data-t="foot"></div></footer>
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg></a>
+
+<script>
+const WA='212600000000';
+const T={
+fr:{demo:"Démo de site vitrine trilingue · magasin fictif",brand:"Maison Nour",nProducts:"Nos produits",nAbout:"Le magasin",nVisit:"Nous rendre visite",heroT:"Tout pour la maison, au cœur de Rabat",heroP:"Arts de la table, cuisine, décoration et entretien : découvrez nos produits en ligne, demandez un prix sur WhatsApp et passez au magasin.",seeProducts:"Voir les produits",writeUs:"Écrire sur WhatsApp",findUs:"Itinéraire",fProducts:"produits",fCats:"catégories",fOpen:"ouvert",search:"Rechercher un produit…",all:"Tout",shown:n=>n+" produits",none:"Aucun produit ne correspond à votre recherche.",ask:"Demander",new:"Nouveau",a1t:"Un magasin de quartier",a1p:"Plus de 15 ans au service des familles de Rabat, avec des produits choisis pour leur qualité.",a2t:"Réponse rapide",a2p:"Une question sur un produit, un stock ou un prix ? Écrivez-nous sur WhatsApp, nous répondons dans la journée.",a3t:"Livraison à Rabat",a3p:"Livraison possible à Rabat, Salé et Témara pour les commandes passées par WhatsApp.",addrL:"Adresse",addr:"Avenue Mohammed V, Rabat (adresse fictive)",hoursL:"Horaires",hours:"Tous les jours, 9 h 30 – 21 h",phoneL:"Téléphone et WhatsApp",route:"Ouvrir l’itinéraire",foot:"© 2026 Maison Nour · démo réalisée par Youssef Mez · contenus et prix fictifs",msg:"Bonjour Maison Nour, je souhaite des informations",msgP:p=>"Bonjour Maison Nour, ce produit est-il disponible ? "+p,dh:"DH"},
+ar:{demo:"نموذج موقع تعريفي بثلاث لغات · متجر افتراضي",brand:"دار نور",nProducts:"منتجاتنا",nAbout:"المتجر",nVisit:"زورونا",heroT:"كل ما يحتاجه بيتك، في قلب الرباط",heroP:"أواني المائدة، المطبخ، الديكور والتنظيف: اكتشفوا منتجاتنا عبر الإنترنت، اسألوا عن الثمن عبر واتساب وتفضلوا بزيارة المتجر.",seeProducts:"عرض المنتجات",writeUs:"راسلونا عبر واتساب",findUs:"الطريق إلى المتجر",fProducts:"منتج",fCats:"أصناف",fOpen:"مفتوح",search:"ابحث عن منتج…",all:"الكل",shown:n=>n+" منتج",none:"لا يوجد منتج يطابق بحثك.",ask:"اسأل",new:"جديد",a1t:"متجر الحي",a1p:"أكثر من 15 سنة في خدمة أسر الرباط، بمنتجات مختارة لجودتها.",a2t:"رد سريع",a2p:"سؤال عن منتج أو مخزون أو ثمن؟ راسلونا عبر واتساب ونجيبكم في نفس اليوم.",a3t:"التوصيل في الرباط",a3p:"التوصيل ممكن إلى الرباط وسلا وتمارة للطلبات عبر واتساب.",addrL:"العنوان",addr:"شارع محمد الخامس، الرباط (عنوان افتراضي)",hoursL:"أوقات العمل",hours:"كل يوم، من 9:30 إلى 21:00",phoneL:"الهاتف وواتساب",route:"فتح الطريق",foot:"© 2026 دار نور · نموذج من إنجاز يوسف مز · محتوى وأثمنة افتراضية",msg:"السلام عليكم دار نور، أريد معلومات",msgP:p=>"السلام عليكم، هل هذا المنتج متوفر؟ "+p,dh:"درهم"},
+en:{demo:"Trilingual showcase website demo · fictional store",brand:"Maison Nour",nProducts:"Our products",nAbout:"The store",nVisit:"Visit us",heroT:"Everything for your home, in the heart of Rabat",heroP:"Tableware, kitchen, decor and cleaning: browse our products online, ask for a price on WhatsApp and drop by the store.",seeProducts:"See products",writeUs:"Message us on WhatsApp",findUs:"Directions",fProducts:"products",fCats:"categories",fOpen:"open",search:"Search a product…",all:"All",shown:n=>n+" products",none:"No product matches your search.",ask:"Ask",new:"New",a1t:"A neighbourhood store",a1p:"Serving Rabat families for over 15 years, with products chosen for their quality.",a2t:"Quick answers",a2p:"A question about a product, stock or price? Message us on WhatsApp, we reply the same day.",a3t:"Delivery in Rabat",a3p:"Delivery available to Rabat, Salé and Témara for orders placed on WhatsApp.",addrL:"Address",addr:"Avenue Mohammed V, Rabat (fictional address)",hoursL:"Opening hours",hours:"Every day, 9:30 am – 9 pm",phoneL:"Phone and WhatsApp",route:"Open directions",foot:"© 2026 Maison Nour · demo by Youssef Mez · fictional content and prices",msg:"Hello Maison Nour, I would like some information",msgP:p=>"Hello, is this product available? "+p,dh:"MAD"}};
+const C=[
+{id:'table',c:'#f3e3cf',fr:'Arts de la table',ar:'أواني المائدة',en:'Tableware'},
+{id:'cuisine',c:'#dfeee6',fr:'Cuisine',ar:'المطبخ',en:'Kitchen'},
+{id:'deco',c:'#efe0ea',fr:'Décoration',ar:'الديكور',en:'Decor'},
+{id:'linge',c:'#e1e8f3',fr:'Linge de maison',ar:'المفروشات',en:'Home textiles'},
+{id:'rangement',c:'#f1ecd6',fr:'Rangement',ar:'التخزين',en:'Storage'},
+{id:'entretien',c:'#e3efef',fr:'Entretien',ar:'التنظيف',en:'Cleaning'}];
+const P=[
+['table','🍽️','Service de table 18 pièces','طقم أطباق 18 قطعة','18-piece dinner set',590,1],['table','🫖','Théière marocaine inox','براد مغربي من الإينوكس','Moroccan stainless teapot',180],['table','🥛','Verres à thé décorés (x6)','كؤوس شاي مزخرفة (6)','Decorated tea glasses (x6)',95],['table','🥣','Saladiers en céramique (x3)','زلافات خزفية (3)','Ceramic bowls (x3)',140],['table','🍴','Ménagère 24 couverts','طقم ملاعق وشوكات 24 قطعة','24-piece cutlery set',320],['table','🍯','Plateau à thé en cuivre','صينية شاي نحاسية','Copper tea tray',260],['table','🧂','Salière et poivrière','مملحة ومبهرة','Salt and pepper set',45],['table','☕','Tasses à café (x6)','فناجين قهوة (6)','Coffee cups (x6)',120,1],['table','🥤','Carafe en verre 1,5 L','إبريق زجاجي 1.5 لتر','Glass carafe 1.5 L',65],
+['cuisine','🍳','Poêle antiadhésive 28 cm','مقلاة غير لاصقة 28 سم','Non-stick pan 28 cm',189],['cuisine','🥘','Tajine en terre cuite','طاجين فخاري','Clay tagine',90],['cuisine','🍲','Couscoussier inox 8 L','كسكاس إينوكس 8 لتر','Stainless couscoussier 8 L',350,1],['cuisine','🔪','Couteaux de cuisine (x5)','سكاكين المطبخ (5)','Kitchen knives (x5)',230],['cuisine','🥄','Ustensiles en bois (x6)','أدوات خشبية (6)','Wooden utensils (x6)',75],['cuisine','⚖️','Balance de cuisine','ميزان المطبخ','Kitchen scale',110],['cuisine','🫕','Autocuiseur 6 L','طنجرة الضغط 6 لتر','Pressure cooker 6 L',420],['cuisine','🧇','Moule à gâteau','قالب الحلويات','Cake mould',60],['cuisine','🫙','Bocaux hermétiques (x4)','برطمانات محكمة (4)','Airtight jars (x4)',85],
+['deco','🕯️','Lanterne marocaine','فانوس مغربي','Moroccan lantern',240,1],['deco','🪞','Miroir rond 60 cm','مرآة دائرية 60 سم','Round mirror 60 cm',380],['deco','🪴','Pot de fleurs tressé','أصيص مضفور','Woven plant pot',130],['deco','🖼️','Cadres photo (x3)','إطارات صور (3)','Photo frames (x3)',99],['deco','🏺','Vase en céramique','مزهرية خزفية','Ceramic vase',150],['deco','🕰️','Horloge murale','ساعة حائط','Wall clock',175],['deco','💡','Lampe de chevet','مصباح السرير','Bedside lamp',210],['deco','🌿','Plante artificielle','نبتة اصطناعية','Artificial plant',145],['deco','🧿','Coussin brodé','وسادة مطرزة','Embroidered cushion',120],
+['linge','🛏️','Parure de lit 2 places','طقم سرير لشخصين','Double bedding set',450,1],['linge','🧣','Plaid en laine','غطاء صوفي','Wool throw',260],['linge','🛁','Serviettes de bain (x4)','مناشف الحمام (4)','Bath towels (x4)',190],['linge','🪟','Rideaux occultants','ستائر عازلة للضوء','Blackout curtains',320],['linge','🧶','Tapis berbère 120×170','زربية أمازيغية 120×170','Berber rug 120×170',890],['linge','🍽️','Nappe 6 personnes','مفرش طاولة 6 أشخاص','Tablecloth, 6 people',140],['linge','🧸','Couverture enfant','غطاء أطفال','Children’s blanket',160],['linge','🧤','Gants de cuisine (x2)','قفازات المطبخ (2)','Oven gloves (x2)',45],['linge','🩴','Tapis de bain','سجادة الحمام','Bath mat',70],
+['rangement','🧺','Panier à linge','سلة الغسيل','Laundry basket',115],['rangement','📦','Boîtes de rangement (x3)','صناديق التخزين (3)','Storage boxes (x3)',135,1],['rangement','👟','Meuble à chaussures','خزانة الأحذية','Shoe rack',390],['rangement','🧥','Portemanteau','مشجب الملابس','Coat stand',280],['rangement','🗄️','Étagère 4 niveaux','رف بأربعة طوابق','4-tier shelf',340],['rangement','🧳','Housses sous vide (x5)','أكياس التفريغ (5)','Vacuum bags (x5)',89],['rangement','🪝','Crochets muraux (x6)','علاقات حائطية (6)','Wall hooks (x6)',40],['rangement','🗑️','Poubelle à pédale 30 L','سلة مهملات بدواسة 30 لتر','Pedal bin 30 L',160],['rangement','🧰','Organiseur de tiroir','منظم الأدراج','Drawer organiser',55],
+['entretien','🧹','Balai et pelle','مكنسة ومجرفة','Broom and dustpan',60],['entretien','🪣','Seau et serpillière','دلو وممسحة','Bucket and mop',95],['entretien','🧴','Lot de produits ménagers','مجموعة مواد التنظيف','Cleaning products set',120,1],['entretien','🧽','Éponges (x10)','إسفنجات (10)','Sponges (x10)',25],['entretien','🧼','Savon noir beldi 1 kg','الصابون البلدي 1 كلغ','Beldi black soap 1 kg',55],['entretien','👕','Étendoir à linge','منشر الغسيل','Clothes airer',210],['entretien','🔌','Fer à repasser','مكواة','Steam iron',290],['entretien','🌬️','Aspirateur sans sac','مكنسة كهربائية بدون كيس','Bagless vacuum cleaner',990],['entretien','🧻','Désodorisant maison','معطر المنزل','Home air freshener',35]];
+let L=localStorage.getItem('nour-lang')||'fr',cat='all',q='';
+const $=s=>document.querySelector(s),wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const idx=l=>({fr:2,ar:3,en:4})[l];
+function render(){
+  const t=T[L],k=q.trim().toLowerCase();
+  const list=P.filter(p=>(cat==='all'||p[0]===cat)&&(!k||[p[2],p[3],p[4]].some(s=>s.toLowerCase().includes(k))));
+  $('#grid').innerHTML=list.map(p=>{const c=C.find(c=>c.id===p[0]);const n=p[idx(L)];return `<article class="card"><div class="img" style="background:${c.c}">${p[1]}</div><div class="body">${p[6]?`<span class="badge">${t.new}</span>`:''}<h3>${n}</h3><span class="cat">${c[L]}</span><div class="row"><span class="price">${p[5]} ${t.dh}</span><a class="ask" target="_blank" rel="noopener" href="${wa(t.msgP(n+' ('+p[5]+' '+t.dh+')'))}">${t.ask}</a></div></div></article>`}).join('');
+  $('#count').textContent=t.shown(list.length);
+  $('#empty').style.display=list.length?'none':'block';
+}
+function cats(){$('#cats').innerHTML=[{id:'all',[L]:T[L].all},...C].map(c=>`<button data-c="${c.id}" class="${c.id===cat?'on':''}">${c[L]}</button>`).join('')}
+function lang(l){
+  L=l;localStorage.setItem('nour-lang',l);const t=T[l];
+  document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  $('#q').placeholder=t.search;document.title=t.brand+' · '+t.nProducts;
+  ['#waHero','#waVisit','#fab'].forEach(s=>$(s).href=wa(t.msg));
+  cats();render();
+}
+$('#nb').textContent=P.length;
+document.querySelector('.lang').onclick=e=>{if(e.target.dataset.l)lang(e.target.dataset.l)};
+$('#cats').onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;cats();render()}};
+$('#q').oninput=e=>{q=e.target.value;render()};
+lang(L);
+</script>
+</body>
+</html>
