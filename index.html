@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Youssef Meziani portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal site, confident and exact, an engineer's portfolio
+   IDEA a printed circuit board: solder-mask green, copper traces, white silkscreen labels
+   PICTURE a full-width board whose traces link chips named for what he builds (ESP32, STM32, Web, IA, Mobile), a pulse running the copper
+   COLOUR deep board green dominant, copper accent, white silkscreen; light sections on warm white with the same green and copper
+   TYPE Archivo 800 display + Inter text
+   LAYOUT laptop: board full-bleed with name in its lower-left corner, then bands; phone: name, board, then stacked sections */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0b1412);--card:light-dark(#ffffff,#111f1b);--ink:light-dark(#10201b,#e9f1ee);--mut:light-dark(#4f625c,#9fb3ac);--line:light-dark(#e2e6e1,#22342f);--pcb:#0d3b2e;--pcb2:#0a2e24;--cu:#d08a45;--cu-ink:light-dark(#9a5a1c,#e8a86a);--silk:#f4f7f2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav.top{position:sticky;top:0;z-index:10;background:var(--pcb2);color:var(--silk);display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:10px max(5vw,16px)}
+nav.top b{font-family:Archivo,sans-serif;font-size:18px;margin-inline-end:auto}
+nav.top a{text-decoration:none;font-weight:500;font-size:15px;padding:6px 2px;opacity:.9}
+nav.top a:hover{opacity:1;color:var(--cu)}
+.hero{position:relative;background:var(--pcb);color:var(--silk);min-height:min(78svh,640px);overflow:hidden;display:flex;align-items:flex-end}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:relative;padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:720px;background:linear-gradient(0deg,var(--pcb) 55%,transparent)}
+.hero h1{font-size:clamp(40px,6.4vw,76px);text-wrap:balance}
+.role{font-size:clamp(18px,2vw,22px);margin:10px 0 0;color:#ffd9b0;font-weight:500}
+.lead{font-size:17px;max-width:60ch;margin:14px 0 22px;opacity:.95}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:10px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.cu{background:var(--cu);color:#1d1005}
+.btn.ghost{border:1.5px solid #ffffff66;color:var(--silk);background:none}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.facts div{background:var(--bg);padding:18px max(2vw,16px)}
+.facts b{display:block;font-family:Archivo,sans-serif;font-size:clamp(22px,2.6vw,30px);line-height:1.1}
+.facts span{color:var(--mut);font-size:14px}
+.sec-h{display:grid;gap:8px;margin-bottom:28px}
+.sec-h h2{font-size:clamp(30px,3.6vw,44px);text-wrap:balance}
+.sec-h p{margin:0;color:var(--mut);max-width:62ch;font-size:17px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.svc article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.svc svg{width:44px;height:44px;margin-bottom:10px}
+.svc h3{font-size:20px;margin-bottom:6px}
+.svc p{margin:0;color:var(--mut);font-size:15px}
+.projects{background:color-mix(in srgb,var(--pcb) 6%,var(--bg))}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.pj{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pj .art{background:var(--pcb);aspect-ratio:16/7;position:relative}
+.pj .art svg{position:absolute;inset:0;width:100%;height:100%}
+.pj .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pj .meta{font-size:14px;color:var(--mut)}
+.pj h3{font-size:21px}
+.pj p{margin:0;font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--mut);white-space:nowrap}
+.pj a.more{font-weight:600;color:var(--cu-ink)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.filters button.on{background:var(--pcb);color:var(--silk);border-color:var(--pcb)}
+.two{display:grid;gap:40px}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:0 0 22px;position:relative}
+.tl li::before{content:"";position:absolute;left:calc(7.5em + 1px);top:6px;bottom:-6px;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl time{font-weight:600;color:var(--cu-ink);white-space:nowrap;font-size:15px}
+.tl .it{padding-inline-start:18px;position:relative}
+.tl .it::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--cu);box-shadow:0 0 0 3px var(--bg)}
+.tl h3{font-size:18px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:0}
+.tl p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.sk{display:grid;gap:18px}
+.sk h3{font-size:15px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:0;margin-bottom:8px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:14.5px;white-space:nowrap}
+.chips span.k{border-color:var(--cu);color:var(--cu-ink);font-weight:600}
+.small{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:8px}
+.small ul{margin:0;padding-inline-start:18px;font-size:15px}
+.contact{background:var(--pcb);color:var(--silk)}
+.contact .sec-h p{color:#cfe0d9}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.cc{border:1px solid #ffffff2e;border-radius:14px;padding:16px;display:grid;gap:6px;background:#ffffff0a}
+.cc span{font-size:14px;color:#cfe0d9}
+.cc b{font-size:17px;overflow-wrap:anywhere}
+.cc .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.cc .btn{min-height:40px;padding:6px 14px;font-size:14px}
+footer{background:var(--pcb2);color:#a9c2b8;font-size:14px;padding:18px max(5vw,16px)}
+.pulse{animation:run 5s linear infinite}
+@keyframes run{to{stroke-dashoffset:-1000}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}html{scroll-behavior:auto}}
+@media(max-width:600px){.hero{min-height:560px}.tl li{grid-template-columns:1fr;gap:2px}.tl li::before{display:none}.tl .it{padding-inline-start:0}.tl .it::before{display:none}nav.top a{font-size:14px}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Sections"><b>Y. Meziani</b><a href="#projets">Projets</a><a href="#services">Services</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></nav>
+
+<header class="hero">
+  <svg id="board" aria-hidden="true"></svg>
+  <div class="txt">
+    <h1>Youssef Meziani</h1>
+    <p class="role">Ingénieur systèmes embarqués et IoT · développeur web freelance</p>
+    <p class="lead">Ingénieur ENSIAS basé à Rabat. Je conçois des applications web, des objets connectés et des modèles d’intelligence artificielle, de la carte électronique jusqu’à l’interface.</p>
+    <div class="cta"><a class="btn cu" href="#contact">Me contacter</a><a class="btn ghost" href="#projets">Voir les projets</a><a class="btn ghost" href="CV_Youssef_Meziani_2026.pdf" target="_blank" rel="noopener">Mon CV (PDF)</a></div>
+  </div>
+</header>
+
+<section class="facts" aria-label="En bref">
+  <div><b>ENSIAS</b><span>Ingénieur, filière systèmes embarqués et mobiles</span></div>
+  <div><b>10 projets</b><span>web, IoT, robotique, IA</span></div>
+  <div><b>4 langues</b><span>arabe, berbère, français, anglais</span></div>
+  <div><b>Rabat</b><span>missions à distance, partout</span></div>
+</section>
+
+<section class="band projects" id="projets">
+  <div class="wrap">
+    <div class="sec-h"><h2>Projets</h2><p>Stages, projets de fin d’études et réalisations personnelles, du drone autonome à l’application web de commande.</p></div>
+    <div class="filters" id="filters" role="group" aria-label="Filtrer les projets"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="sec-h"><h2>Ce que je peux faire pour vous</h2><p>Des missions courtes ou des projets complets, avec une démo concrète avant de démarrer.</p></div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band" id="parcours" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <div class="sec-h"><h2>Parcours</h2></div>
+      <ol class="tl" id="tl"></ol>
+    </div>
+    <div id="competences">
+      <div class="sec-h"><h2>Compétences</h2></div>
+      <div class="sk" id="sk"></div>
+      <div class="small">
+        <div><h3 style="font-size:18px;margin-bottom:8px">Langues</h3><ul><li>Arabe : langue maternelle</li><li>Berbère : langue maternelle</li><li>Français : bonne maîtrise</li><li>Anglais : bonne maîtrise</li></ul></div>
+        <div><h3 style="font-size:18px;margin-bottom:8px">Certifications</h3><ul><li>SoloLearn, SQL et Java (mars 2020)</li><li>Nettoyage et visualisation de données, Pandas, feature engineering, machine learning (juillet 2022)</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="sec-h"><h2>Parlons de votre projet</h2><p>Décrivez votre besoin en quelques lignes : je réponds avec une proposition, un délai et un prix.</p></div>
+    <div class="cgrid">
+      <div class="cc"><span>E-mail</span><b>youssef12era@gmail.com</b><div class="row"><a class="btn cu" href="mailto:youssef12era@gmail.com">Écrire</a><button class="btn ghost" data-copy="youssef12era@gmail.com">Copier</button></div></div>
+      <div class="cc"><span>Téléphone et WhatsApp</span><b>+212 6 65 47 88 30</b><div class="row"><a class="btn cu" href="https://wa.me/212665478830" target="_blank" rel="noopener">WhatsApp</a><button class="btn ghost" data-copy="+212665478830">Copier</button></div></div>
+      <div class="cc"><span>LinkedIn</span><b>linkedin.com/in/youssefmeziani</b><div class="row"><a class="btn ghost" href="https://www.linkedin.com/in/youssefmeziani/" target="_blank" rel="noopener">Ouvrir le profil</a></div></div>
+      <div class="cc"><span>GitHub</span><b>github.com/meziani1</b><div class="row"><a class="btn ghost" href="https://github.com/meziani1" target="_blank" rel="noopener">Voir le code</a></div></div>
+    </div>
+  </div>
+</section>
+<footer>© 2026 Youssef Meziani · Rabat, Maroc</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const GH='https://github.com/meziani1/';
+const P=[
+{k:'iot',gh:GH+'Autonomous-IoT-Drone',t:'Drone autonome',m:'Projet de fin d’études · HENCEFORTH, Rabat · févr.–août 2023',d:'Conception et réalisation complète d’un drone autonome : électronique, régulation PID du vol, filtre de Kalman pour le gyroscope, pièces imprimées en 3D, gestion du projet en Scrum.',tags:['Arduino','C++','PID','Impression 3D','UML','Scrum / Jira'],a:'drone'},
+{k:'web',t:'Application de commande en ligne pour restaurant',m:'Démo · 2026',d:'Application web en français et en arabe : menu, panier, retrait ou livraison, suivi de commande, tableau de bord du restaurant et messages WhatsApp.',tags:['JavaScript','HTML / CSS','PWA','WhatsApp'],a:'web',link:'demo-restaurant/'},
+{k:'web',gh:GH+'gestion-depenses',t:'Gestion des dépenses et des salaires',m:'Projet personnel · Laravel',d:'Application web avec authentification, gestion des salaires et des dépenses, profil utilisateur avec photo et interface d’administration AdminLTE.',tags:['Laravel','PHP','MySQL','Blade','AdminLTE'],a:'dash'},
+{k:'web',gh:GH+'holiday_managment-',t:'Gestion des congés',m:'Projet personnel · PHP',d:'Application web de gestion des demandes de congés, déployée en ligne sur Render avec Apache.',tags:['PHP','Apache','Render'],a:'dash'},
+{k:'web',gh:'https://github.com/meziani1?tab=repositories&q=express',t:'API REST et applications CRUD Node.js',m:'Projets personnels · Node.js',d:'Plusieurs API REST et applications CRUD (gestion d’utilisateurs) avec Express et EJS, dont une déployée en ligne.',tags:['Node.js','Express','EJS','REST'],a:'web'},
+{k:'iot',t:'Système d’irrigation intelligent',m:'Projet académique · ENSIAS · févr.–juil. 2022',d:'Système d’irrigation connecté à base de cartes ESP32 et NodeMCU, avec une application Android.',tags:['ESP32','NodeMCU','C++','Java','Android Studio','Proteus'],a:'water'},
+{k:'ia',gh:GH+'spotify_predict',t:'Prédiction du « skip » sur Spotify',m:'Stage · Technocolabs Software, Inde · août–oct. 2022',d:'Modèle qui prédit si un utilisateur va passer un morceau, à partir des caractéristiques acoustiques et de la session d’écoute ; application déployée en ligne.',tags:['Python','Machine learning','EDA','Feature engineering','Django','Heroku'],a:'wave'},
+{k:'iot',gh:GH+'robot-mobile-',t:'Robot mobile à commande vocale',m:'Projet académique · ENSIAS · févr.–juil. 2021',d:'Conception et réalisation d’un robot mobile piloté à la voix.',tags:['Arduino','ESP32','C++','Java','Android Studio'],a:'robot'},
+{k:'ia',t:'Classification de maladies gastro-intestinales',m:'Stage · ENSIAS, Rabat · juil.–août 2021',d:'Classification d’images médicales du tractus gastro-intestinal par réseaux de neurones convolutifs, avec une interface de test.',tags:['Python','PyTorch','Keras','CNN','Tkinter'],a:'cnn'},
+{k:'web',t:'Application de gestion intégrée',m:'Projet de fin d’études · École Royale de l’Air, Marrakech · févr.–juil. 2018',d:'Application web de gestion intégrée en architecture MVC.',tags:['PHP','CakePHP','MVC','Bootstrap'],a:'dash'}];
+const F=[['all','Tous'],['web','Web'],['iot','Embarqué et IoT'],['ia','IA et données']];
+const CU='#d08a45',SILK='#f4f7f2',G='#1d5a47';
+const ART={
+drone:`<g transform="translate(160 70)"><line x1="-90" y1="0" x2="90" y2="0" stroke="${SILK}" stroke-width="6"/><line x1="-60" y1="-30" x2="60" y2="30" stroke="${SILK}" stroke-width="5" opacity=".7"/>${[-90,90].map(x=>`<ellipse cx="${x}" cy="-8" rx="34" ry="5" fill="${CU}" opacity=".85"/><rect x="${x-5}" y="-8" width="10" height="12" fill="${SILK}"/>`).join('')}<rect x="-26" y="-14" width="52" height="28" rx="8" fill="${CU}"/><circle cx="0" cy="0" r="6" fill="${G}"/></g>`,
+web:`<g transform="translate(70 22)"><rect width="180" height="100" rx="8" fill="${SILK}"/><rect width="180" height="16" rx="8" fill="${CU}"/>${[0,1,2].map(i=>`<rect x="${12+i*56}" y="28" width="46" height="34" rx="4" fill="${G}" opacity=".25"/><rect x="${12+i*56}" y="68" width="46" height="8" rx="3" fill="${G}" opacity=".5"/><rect x="${12+i*56}" y="82" width="26" height="10" rx="3" fill="${CU}"/>`).join('')}</g>`,
+water:`<g transform="translate(160 76)">${[-70,-35,0,35,70].map((x,i)=>`<path d="M${x} 40 v-${30+i%2*14}" stroke="#7ccf8a" stroke-width="5"/><path d="M${x} ${10-i%2*14} q-14 -6 -16 -20 q14 2 16 20 q2 -18 16 -20 q-2 14 -16 20" fill="#7ccf8a"/>`).join('')}<path d="M-100 40 H100" stroke="${CU}" stroke-width="6"/><path d="M0 -58 q-14 20 -14 30 a14 14 0 0 0 28 0 q0 -10 -14 -30z" fill="#7cc4ff"/></g>`,
+wave:`<g transform="translate(20 70)">${Array.from({length:56},(_,i)=>{const h=8+Math.abs(Math.sin(i*.55)*Math.cos(i*.21))*46;return `<rect x="${i*5}" y="${-h/2}" width="3" height="${h}" rx="1.5" fill="${i>38?CU:SILK}" opacity="${i>38?1:.75}"/>`}).join('')}<path d="M196 -40 v80" stroke="${CU}" stroke-width="2" stroke-dasharray="4 4"/></g>`,
+robot:`<g transform="translate(160 78)"><rect x="-50" y="-30" width="100" height="44" rx="10" fill="${SILK}"/><circle cx="-34" cy="22" r="16" fill="${CU}"/><circle cx="34" cy="22" r="16" fill="${CU}"/><circle cx="-34" cy="22" r="6" fill="${G}"/><circle cx="34" cy="22" r="6" fill="${G}"/><rect x="-16" y="-20" width="32" height="16" rx="4" fill="${G}"/><path d="M60 -40 q12 10 0 20 M72 -48 q20 18 0 36" stroke="${CU}" stroke-width="4" fill="none"/></g>`,
+cnn:`<g transform="translate(40 30)">${[0,1,2].map(i=>`<rect x="${i*10}" y="${i*8}" width="70" height="70" rx="4" fill="${SILK}" opacity="${.5+i*.25}"/>`).join('')}${[0,1,2,3].map(i=>`<rect x="${130+i*22}" y="${20+i*6}" width="14" height="${60-i*12}" rx="3" fill="${CU}"/>`).join('')}<path d="M100 50 H126" stroke="${SILK}" stroke-width="3"/><circle cx="232" cy="50" r="12" fill="${SILK}"/><path d="M226 50 l4 4 l8 -9" stroke="${G}" stroke-width="3" fill="none"/></g>`,
+dash:`<g transform="translate(60 22)"><rect width="200" height="100" rx="8" fill="${SILK}"/><rect x="0" y="0" width="44" height="100" rx="8" fill="${G}" opacity=".4"/>${[0,1,2,3].map(i=>`<rect x="54" y="${12+i*22}" width="${130-i*18}" height="12" rx="3" fill="${i?G:CU}" opacity="${i?.35:1}"/>`).join('')}</g>`};
+let f='all';
+function grid(){$('grid').innerHTML=P.filter(p=>f==='all'||p.k===f).map(p=>`<article class="pj"><div class="art"><svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${ART[p.a]}</svg></div><div class="bd"><div class="meta">${p.m}</div><h3>${p.t}</h3><p>${p.d}</p>${p.link?`<a class="more" href="${p.link}" target="_blank" rel="noopener">Ouvrir la démo →</a>`:''}${p.gh?`<a class="more" href="${p.gh}" target="_blank" rel="noopener">Voir le code sur GitHub →</a>`:''}<div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></article>`).join('')}
+function filters(){$('filters').innerHTML=F.map(([k,l])=>`<button data-f="${k}" class="${k===f?'on':''}" aria-pressed="${k===f}">${l}</button>`).join('')}
+filters();grid();
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;f=b.dataset.f;filters();grid()});
+
+const S=[
+['Applications web sur mesure','Sites vitrines, applications de gestion, commande en ligne, tableaux de bord. PHP, JavaScript, HTML / CSS, WordPress.','<rect x="4" y="8" width="36" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M4 16 H40" stroke="#d08a45" stroke-width="3"/>'],
+['Objets connectés et embarqué','Prototypes IoT sur ESP32, STM32 et Arduino : capteurs, protocoles I2C, SPI, UART, CAN, liaison avec une application.','<rect x="12" y="12" width="20" height="20" rx="3" fill="#d08a45"/>'+[16,22,28].map(v=>`<path d="M${v} 4 V12 M${v} 32 V40 M4 ${v} H12 M32 ${v} H40" stroke="currentColor" stroke-width="2.5"/>`).join('')],
+['Applications mobiles','Applications Android en Java et Dart, reliées à vos cartes électroniques ou à votre site.','<rect x="12" y="4" width="20" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="34" r="2.5" fill="#d08a45"/>'],
+['Données et intelligence artificielle','Analyse de données, modèles de machine learning et de deep learning, de l’exploration à la mise en ligne.','<circle cx="10" cy="12" r="4" fill="currentColor"/><circle cx="10" cy="32" r="4" fill="currentColor"/><circle cx="34" cy="22" r="5" fill="#d08a45"/><path d="M14 12 L30 21 M14 32 L30 23" stroke="currentColor" stroke-width="2.5"/>']];
+$('svc').innerHTML=S.map(([h,p,i])=>`<article><svg viewBox="0 0 44 44" aria-hidden="true" style="color:var(--ink)">${i}</svg><h3>${h}</h3><p>${p}</p></article>`).join('');
+
+const TL=[['2020–2023','Diplôme d’ingénieur, ENSIAS Rabat','Ingénierie des systèmes embarqués et mobiles (ISEM)'],['2015–2018','École Royale de l’Air, Marrakech','Systèmes aéronautiques'],['2015','Stage, 2ᵉ Base aérienne des Forces Royales Air, Meknès','Étude des systèmes avioniques : circuits hydraulique, freinage et carburant'],['2013–2015','Classes préparatoires, Marrakech','Filière mathématiques et physique (MP)'],['2013','Baccalauréat, lycée Les Almoravides, Outat El Haj','Sciences mathématiques A']];
+$('tl').innerHTML=TL.map(([d,h,p])=>`<li><time>${d}</time><div class="it"><h3>${h}</h3><p>${p}</p></div></li>`).join('');
+
+const SK=[['Langages',['C / C++','C embarqué','PHP','JavaScript','HTML / CSS','Python','Java','Dart','Matlab','VHDL'],['PHP','JavaScript','C / C++','Python']],
+['Cartes et protocoles',['ESP32','STM32','ATmega328','Arduino Uno / Mega','I2C','SPI','UART','CAN','HTTP','TCP / UDP'],['ESP32','STM32']],
+['IA et données',['CNN','RNN / LSTM','SVM','XGBoost','k-means','Transfer learning','Pandas','Hadoop','Spark'],['CNN']],
+['Outils et méthodes',['Git / GitHub','Linux','Android Studio','Django','CakePHP','UML / SysML','Merise','Scrum / Jira','Impression 3D'],['Git / GitHub']]];
+$('sk').innerHTML=SK.map(([h,l,k])=>`<div><h3>${h}</h3><div class="chips">${l.map(x=>`<span class="${k.includes(x)?'k':''}">${x}</span>`).join('')}</div></div>`).join('');
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copié ✓'}catch(x){b.textContent='Sélectionnez le texte'}setTimeout(()=>b.textContent='Copier',1800)});
+
+/* circuit board */
+const s=$('board');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+  const narrow=W<640;
+  const chips=[['ESP32',.66,.2],['STM32',.88,.16],['WEB',.76,.48],['IA',.94,.58],['MOBILE',.68,.8],['CAN',.9,.86]].map(([n,x,y])=>[n,narrow?(x-.5)*2*W*.85+W*.05:x*W,narrow?y*H*.62:y*H]);
+  let g='';
+  for(let i=0;i<46;i++){const y=r()*H,x=r()*W,L=60+r()*220,d=r()>.5?1:-1;g+=`<path d="M${x} ${y} h${L*.5} l${18*d} ${18*d} h${L*.5}" stroke="${G}" stroke-width="3" fill="none"/><circle cx="${x}" cy="${y}" r="4" fill="none" stroke="${G}" stroke-width="2"/>`}
+  let tr='';for(let i=0;i<chips.length;i++){const [,x1,y1]=chips[i],[,x2,y2]=chips[(i+1)%chips.length];const mx=(x1+x2)/2;tr+=`M${x1} ${y1} H${mx} L${mx+(y2>y1?16:-16)} ${y1+(y2>y1?16:-16)} V${y2} H${x2} `}
+  const pads=chips.map(([n,x,y])=>{const w=narrow?64:92,h=narrow?44:58;let pins='';for(let k=0;k<5;k++){const px=x-w/2+10+k*(w-20)/4;pins+=`<rect x="${px-3}" y="${y-h/2-10}" width="6" height="10" fill="${CU}"/><rect x="${px-3}" y="${y+h/2}" width="6" height="10" fill="${CU}"/>`}
+    return `${pins}<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="4" fill="#0b0f0e"/><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="4" rx="2" fill="#ffffff22"/><circle cx="${x-w/2+8}" cy="${y-h/2+10}" r="2.5" fill="#ffffff55"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="${narrow?12:15}" fill="${SILK}">${n}</text>`}).join('');
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  s.innerHTML=`<defs><radialGradient id="glow" cx=".75" cy=".35" r=".7"><stop offset="0" stop-color="#14523f"/><stop offset="1" stop-color="#0d3b2e"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#glow)"/>${g}<path d="${tr}" stroke="${CU}" stroke-width="5" fill="none" stroke-linejoin="round" opacity=".9"/><path class="pulse" d="${tr}" stroke="#ffe2c2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-dasharray="14 986" stroke-linecap="round"/>${chips.map(([,x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="${CU}"/>`).join('')}${pads}`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
